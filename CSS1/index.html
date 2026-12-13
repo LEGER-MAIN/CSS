@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sin esta línea el responsive no funciona en móviles (sección EXTRA del CSS) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica CSS · Video 02 (midulive)</title>
+
+  <!--
+    CAPÍTULO "¿Dónde poner los estilos?" (11:23)
+    Hay 3 formas de aplicar CSS:
+      1. Hoja externa con <link>  → LA RECOMENDADA (la usamos aquí).
+      2. Etiqueta <style> dentro del <head>.
+      3. Atributo style="" en línea → evítalo (ver el ejemplo más abajo).
+  -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Forma 2: <style> en el head. Funciona, pero mezcla HTML y CSS. -->
+  <style>
+    .desde-style-tag { font-style: italic; }
+  </style>
+</head>
+
+<body>
+  <!--
+    Todo el body recibe estilos base desde styles.css (capítulo "Estilando el body").
+    Gracias a la HERENCIA, color y fuente bajan a todos los hijos.
+  -->
+
+  <header class="cabecera">
+    <h1>Práctica de CSS</h1>
+    <p class="desde-style-tag">Cada sección aplica un capítulo del video.</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- ========== 1. COLORES (18:23) ========== -->
+    <section class="seccion" id="colores">
+      <h2>1. Colores</h2>
+      <p>Mismo rojo escrito en distintos formatos:</p>
+      <div class="muestras">
+        <div class="muestra color-nombre">nombre</div>
+        <div class="muestra color-hex">hex</div>
+        <div class="muestra color-hex-corto">hex corto</div>
+        <div class="muestra color-rgb">rgb</div>
+        <div class="muestra color-hsl">hsl</div>
+      </div>
+
+      <p>Escala de colores con HSL (solo cambia la luminosidad):</p>
+      <div class="muestras">
+        <div class="muestra escala-1">90%</div>
+        <div class="muestra escala-2">70%</div>
+        <div class="muestra escala-3">50%</div>
+        <div class="muestra escala-4">30%</div>
+        <div class="muestra escala-5">15%</div>
+      </div>
+
+      <!-- currentColor: el borde y el ícono toman el color del texto -->
+      <p class="aviso-current">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+        Este borde y el ícono usan <code>currentColor</code>
+      </p>
+    </section>
+
+    <!-- ========== 2. SELECTORES: CLASES E ID (28:03) ========== -->
+    <section class="seccion" id="selectores">
+      <h2>2. Selectores de clase e id</h2>
+      <!-- Un elemento puede tener VARIAS clases separadas por espacio -->
+      <p class="texto destacado">Tengo dos clases: <code>texto</code> y <code>destacado</code>.</p>
+      <!-- El id es único en la página. Mejor usarlo para anclas y JS, no para estilos -->
+      <p id="parrafo-unico">Tengo un id (estilo con especificidad alta, ¡ojo!).</p>
+      <!-- Selector de atributo -->
+      <input type="email" placeholder="Selector [type='email']">
+    </section>
+
+    <!-- ========== 3. HERENCIA (32:35) ========== -->
+    <section class="seccion herencia-padre" id="herencia">
+      <h2>3. Herencia</h2>
+      <p>Soy hijo: heredo el <code>color</code> morado del padre, pero NO su borde.</p>
+      <p class="hijo-inherit">Yo uso <code>border: inherit</code> y copio el borde del padre.</p>
+      <p class="hijo-initial">Yo uso <code>color: initial</code> y vuelvo al color por defecto.</p>
+      <p class="hijo-unset">Yo uso <code>color: unset</code> (como color se hereda, actúa como inherit).</p>
+    </section>
+
+    <!-- ========== 4. PSEUDO-CLASES (42:17) ========== -->
+    <section class="seccion" id="pseudoclases">
+      <h2>4. Pseudo-clases, border y outline</h2>
+      <p>Pasa el mouse o navega con Tab por estos elementos:</p>
+      <a href="#pseudoclases" class="enlace">Enlace con :hover y :focus-visible</a>
+      <button class="boton">Botón con :hover y :active</button>
+      <button class="boton" disabled>Botón :disabled</button>
+
+      <p>Diferencia entre border (ocupa espacio) y outline (no ocupa espacio):</p>
+      <div class="muestras">
+        <div class="caja-border">border</div>
+        <div class="caja-outline">outline</div>
+      </div>
+
+      <p>first-child, last-child y nth-child:</p>
+      <ul class="lista">
+        <li>Primero (first-child)</li>
+        <li>Segundo (par)</li>
+        <li>Tercero</li>
+        <li>Cuarto (par)</li>
+        <li>Último (last-child)</li>
+      </ul>
+    </section>
+
+    <!-- ========== 5. COMBINADORES (49:40) ========== -->
+    <section class="seccion combinadores" id="combinadores">
+      <h2>5. Selectores combinados</h2>
+      <article class="tarjeta">
+        <p>Soy p hijo directo de .tarjeta → rojo (operador &gt;)</p>
+        <div>
+          <p>Soy p nieto de .tarjeta → solo me afecta el descendiente (espacio)</p>
+        </div>
+      </article>
+
+      <h3 class="titulo-hermanos">Título h3</h3>
+      <p>Soy el hermano JUSTO después del h3 → operador + (subrayado)</p>
+      <p>Soy hermano siguiente → operador ~ (cursiva)</p>
+      <p>También hermano siguiente → operador ~ (cursiva)</p>
+    </section>
+
+    <!-- ========== 6. CASCADA, FALLBACK Y ESPECIFICIDAD (1:02:52) ========== -->
+    <section class="seccion" id="especificidad">
+      <h2>6. Cascada, fallbacks y especificidad</h2>
+      <p class="cascada">Cascada: dos reglas iguales, gana la última (verde).</p>
+      <p class="fallback">Fallback: si el navegador no entiende el segundo valor, usa el primero.</p>
+
+      <!-- Tres selectores apuntan a este mismo párrafo. ¿Cuál gana? -->
+      <p id="ganador" class="especifico">Especificidad: el id gana a la clase y a la etiqueta (azul).</p>
+
+      <!-- Estilo en línea: gana a casi todo. Por eso se evita. -->
+      <p class="especifico" style="color: orange;">En línea: gano incluso al id (naranja).</p>
+
+      <p class="importante">!important: me salto la especificidad (úsalo casi nunca).</p>
+    </section>
+
+    <!-- ========== 7. UNIDADES (1:18:37) ========== -->
+    <section class="seccion" id="unidades">
+      <h2>7. Unidades relativas y absolutas</h2>
+      <div class="barra px">400px (absoluta, no cambia)</div>
+      <div class="barra porcentaje">50% del padre</div>
+      <div class="barra vw">40vw (40% del ancho de la ventana)</div>
+      <p class="texto-rem">Texto de 1.25rem (relativo al html)</p>
+      <div class="em-padre">
+        Padre con font-size 20px
+        <p class="texto-em">Hijo con padding 1em = 20px (relativo a su propio font-size)</p>
+      </div>
+      <p class="texto-ch">Este párrafo tiene max-width de 45ch: unos 45 caracteres por línea, que es lo cómodo para leer textos largos.</p>
+    </section>
+
+    <!-- ========== 8. MODELO DE CAJA (1:27:00) ========== -->
+    <section class="seccion" id="caja">
+      <h2>8. Modelo de caja y box-sizing</h2>
+      <p>Las dos cajas tienen <code>width: 200px</code>, padding 20px y borde 5px:</p>
+      <div class="caja content-box">content-box: mido 250px reales</div>
+      <div class="caja border-box">border-box: mido 200px reales</div>
+
+      <p>Colapso de márgenes: margin-bottom 30px + margin-top 20px = 30px (no 50):</p>
+      <div class="colapso-a">margin-bottom: 30px</div>
+      <div class="colapso-b">margin-top: 20px</div>
+
+      <div class="centrado">Centrado con margin: 0 auto</div>
+    </section>
+
+    <!-- ========== EXTRA: LO QUE EL VIDEO NO CUBRE ========== -->
+    <section class="seccion extra" id="extra">
+      <h2>Extra: lo que el video no cubre</h2>
+
+      <h3>Flexbox (una dimensión)</h3>
+      <nav class="navbar">
+        <span class="logo">Logo</span>
+        <ul class="nav-links">
+          <li><a href="#colores">Colores</a></li>
+          <li><a href="#caja">Caja</a></li>
+          <li><a href="#extra">Extra</a></li>
+        </ul>
+      </nav>
+
+      <h3>Grid (dos dimensiones) + responsive</h3>
+      <div class="galeria">
+        <div class="card">Card 1</div>
+        <div class="card">Card 2</div>
+        <div class="card">Card 3</div>
+        <div class="card">Card 4</div>
+      </div>
+
+      <h3>Variables CSS + pseudo-elementos + transición</h3>
+      <button class="boton-pro">Botón con variables</button>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Hecho para practicar · Video 02 de la ruta</p>
+  </footer>
+</body>
+</html>

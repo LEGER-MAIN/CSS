@@ -1,0 +1,736 @@
+/* =====================================================================
+   PRÁCTICA CSS · Video 02 de la ruta (midulive, "Aprende CSS desde cero")
+   ---------------------------------------------------------------------
+   Cómo leer este archivo:
+   - Va en el mismo orden que los capítulos del video (con su minuto).
+   - Cada bloque explica QUÉ hace y POR QUÉ, y apunta a la sección del
+     index.html donde lo puedes ver funcionando.
+   - Al final hay una sección EXTRA con lo que el video no cubre y que
+     igual te van a pedir en cualquier trabajo (flex, grid, responsive,
+     variables, pseudo-elementos, transiciones).
+   Anatomía de una regla:
+       selector { propiedad: valor; }
+       └ a quién   └ qué cambio  └ cómo
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. RESET MÍNIMO
+   Los navegadores traen estilos por defecto distintos entre sí.
+   Este mini reset los iguala y nos hace la vida más fácil.
+   ===================================================================== */
+
+/* El selector universal * apunta a TODOS los elementos.
+   ::before y ::after son pseudo-elementos (los vemos en EXTRA). */
+*,
+*::before,
+*::after {
+  /* border-box: el width incluye padding y borde (ver capítulo 8).
+     Casi todos los proyectos profesionales empiezan con esta línea. */
+  box-sizing: border-box;
+}
+
+/* Quitamos el margin que el navegador pone por defecto a body, h1, p... */
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+/* Las imágenes nunca se salen de su contenedor (clave para responsive). */
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* =====================================================================
+   CAPÍTULO "Estilando el body" (~14:00)
+   Lo que pongas en body lo HEREDAN sus hijos si la propiedad es
+   heredable (color, font-family, font-size, line-height...).
+   ===================================================================== */
+
+/* Selector de ETIQUETA (o de tipo): apunta a todos los <body>. */
+body {
+  /* Pila de fuentes: si no existe la primera, prueba la siguiente.
+     system-ui = la fuente del sistema operativo (rápida y bonita). */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* line-height sin unidad = multiplica el font-size. 1.5 es lo legible. */
+  line-height: 1.5;
+  color: #222;
+  background-color: #f5f5f7;
+}
+
+/* Estructura general de la página */
+.cabecera {
+  padding: 2rem 1rem;
+  text-align: center;
+  background-color: #1e1e2e;
+  color: white; /* El h1 y el p de dentro lo heredan */
+}
+
+.contenedor {
+  /* max-width + margin auto = contenido centrado que no se estira de más */
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.seccion {
+  background-color: white;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+}
+
+.seccion h2 {
+  margin-bottom: 1rem;
+}
+
+.seccion p {
+  margin-bottom: 0.75rem;
+}
+
+code {
+  font-family: ui-monospace, Consolas, monospace;
+  background-color: #eee;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.pie {
+  text-align: center;
+  padding: 2rem;
+  color: #777;
+}
+
+
+/* =====================================================================
+   1. COLORES (18:23)
+   Mismo color, varias formas de escribirlo. En el HTML las 5 cajas
+   de arriba se ven IGUALES: eso demuestra que son equivalentes.
+   ===================================================================== */
+
+/* Clase base que comparten todas las muestras */
+.muestras {
+  display: flex;      /* (flex se explica en EXTRA) pone las cajas en fila */
+  flex-wrap: wrap;    /* si no caben, bajan a la siguiente línea */
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.muestra {
+  width: 90px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  color: white;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* a) Nombre: fácil pero limitado (unos 140 nombres). */
+.color-nombre {
+  background-color: red;
+}
+
+/* b) Hexadecimal: #RRGGBB, cada par va de 00 a ff (0 a 255). */
+.color-hex {
+  background-color: #ff0000;
+}
+
+/* c) Hex corto: #RGB, cuando cada par se repite (#ff0000 → #f00).
+      También existe #RRGGBBAA para transparencia (ej: #ff000080). */
+.color-hex-corto {
+  background-color: #f00;
+}
+
+/* d) rgb(rojo verde azul): cada canal de 0 a 255.
+      Sintaxis moderna: sin comas y con alfa tras la barra: rgb(255 0 0 / 50%) */
+.color-rgb {
+  background-color: rgb(255 0 0);
+}
+
+/* e) hsl(tono saturación luminosidad):
+      - tono: ángulo de 0 a 360 en la rueda de color (0 = rojo, 120 = verde, 240 = azul)
+      - saturación: 0% gris → 100% color puro
+      - luminosidad: 0% negro → 50% normal → 100% blanco
+      Es el más HUMANO: puedes "aclarar" un color sin calcular nada. */
+.color-hsl {
+  background-color: hsl(0 100% 50%);
+}
+
+/* Escala con HSL: mismo tono (220 = azul) y saturación, solo cambia
+   la luminosidad. Así se hacen las paletas de los design systems. */
+.escala-1 { background-color: hsl(220 80% 90%); color: #222; }
+.escala-2 { background-color: hsl(220 80% 70%); color: #222; }
+.escala-3 { background-color: hsl(220 80% 50%); }
+.escala-4 { background-color: hsl(220 80% 30%); }
+.escala-5 { background-color: hsl(220 80% 15%); }
+
+/* currentColor: palabra clave que significa "el valor actual de color".
+   Si cambias SOLO el color del texto, el borde y el ícono lo siguen.
+   Muy útil para íconos SVG y botones. */
+.aviso-current {
+  color: hsl(150 70% 30%);
+  border: 2px solid currentColor;
+  padding: 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aviso-current .icono {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;  /* el círculo se pinta del color del texto */
+}
+
+
+/* =====================================================================
+   2. SELECTORES DE CLASE E ID (28:03)
+   - Etiqueta:  p        → todos los <p>
+   - Clase:     .texto   → todos los que tengan class="texto"  (REUTILIZABLE)
+   - Id:        #algo    → el único elemento con id="algo"     (ÚNICO)
+   - Atributo:  [type="email"] → elementos con ese atributo/valor
+   Regla de oro: estila con CLASES. Deja los id para anclas (#seccion)
+   y para JavaScript, porque su especificidad es muy alta (capítulo 6).
+   ===================================================================== */
+
+/* Clase simple */
+.texto {
+  font-size: 1.1rem;
+}
+
+/* Dos clases PEGADAS (sin espacio) = el elemento debe tener LAS DOS.
+   Ojo: ".texto .destacado" (con espacio) significaría otra cosa
+   (un .destacado DENTRO de un .texto, ver combinadores). */
+.texto.destacado {
+  background-color: #fff3a0;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Selector de id. Funciona, pero evítalo para estilos. */
+#parrafo-unico {
+  font-weight: bold;
+  color: #8a2be2;
+}
+
+/* Selector de atributo: solo los input de tipo email. */
+input[type="email"] {
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 320px;
+  border: 2px solid #999;
+  border-radius: 6px;
+  font: inherit; /* los inputs NO heredan la fuente por defecto: se la forzamos */
+}
+
+
+/* =====================================================================
+   3. HERENCIA (32:35)
+   - Se heredan sobre todo las propiedades de TEXTO: color, font-*,
+     line-height, text-align, visibility...
+   - NO se heredan las de CAJA: border, margin, padding, width, background...
+   Palabras clave para controlarla (sirven en cualquier propiedad):
+   - inherit → copia el valor del padre
+   - initial → vuelve al valor inicial de la especificación CSS
+   - unset   → si la propiedad se hereda, actúa como inherit;
+               si no, actúa como initial
+   ===================================================================== */
+
+.herencia-padre {
+  color: rebeccapurple;            /* se hereda: los <p> hijos salen morados */
+  border: 3px dashed rebeccapurple; /* NO se hereda: los <p> no tienen borde */
+}
+
+/* Forzamos la herencia de algo que normalmente no se hereda */
+.hijo-inherit {
+  border: inherit;
+  padding: 0.5rem;
+}
+
+/* initial: el color inicial de CSS es "canvastext" (normalmente negro),
+   NO el que pusimos en body. Por eso se ve distinto al resto. */
+.hijo-initial {
+  color: initial;
+}
+
+/* unset: como color SÍ se hereda, aquí equivale a inherit → morado. */
+.hijo-unset {
+  color: unset;
+}
+
+
+/* =====================================================================
+   4. PSEUDO-CLASES, BORDER Y OUTLINE (42:17)
+   Una pseudo-clase (con UN solo ":") selecciona un ESTADO o POSICIÓN
+   del elemento que no está escrito en el HTML.
+   ===================================================================== */
+
+.enlace {
+  color: #0055cc;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+/* :hover → cuando el mouse está encima */
+.enlace:hover {
+  color: #002f73;
+  text-decoration-thickness: 3px;
+}
+
+/* :focus-visible → cuando llegas con el TECLADO (Tab).
+   Mejor que :focus porque no muestra el anillo al hacer clic con mouse.
+   ¡NUNCA quites el outline sin poner otro! Rompes la accesibilidad. */
+.enlace:focus-visible,
+.boton:focus-visible {
+  outline: 3px solid orange;
+  outline-offset: 3px;
+}
+
+.boton {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #0055cc;
+  color: white;
+  font: inherit;
+  cursor: pointer; /* la manito: indica que se puede hacer clic */
+}
+
+.boton:hover {
+  background-color: #003f99;
+}
+
+/* :active → mientras mantienes presionado el clic */
+.boton:active {
+  transform: scale(0.96);
+}
+
+/* :disabled → elementos de formulario con el atributo disabled */
+.boton:disabled {
+  background-color: #bbb;
+  cursor: not-allowed;
+}
+
+/* BORDER vs OUTLINE
+   - border: forma parte de la caja → OCUPA espacio y empuja a los demás.
+   - outline: se dibuja POR FUERA → NO ocupa espacio, no mueve nada.
+     Por eso es el que usan los navegadores para marcar el foco. */
+.caja-border,
+.caja-outline {
+  width: 120px;
+  padding: 1rem;
+  text-align: center;
+  background-color: #e8eefc;
+}
+
+.caja-border {
+  border: 8px solid #0055cc;
+}
+
+.caja-outline {
+  outline: 8px solid #cc0055;
+  margin-left: 8px; /* espacio extra para que el outline no tape a su vecina */
+}
+
+/* Pseudo-clases de POSICIÓN dentro del padre */
+.lista li:first-child {        /* el primer hijo */
+  font-weight: bold;
+}
+
+.lista li:nth-child(2n) {      /* los pares: 2, 4, 6... (también vale "even") */
+  background-color: #f0f0f0;
+}
+
+.lista li:last-child {         /* el último hijo */
+  color: #cc0055;
+}
+/* Otros útiles: :nth-child(odd), :nth-child(3) (solo el tercero),
+   :not(.clase), :first-of-type, :empty, :checked */
+
+
+/* =====================================================================
+   5. SELECTORES COMBINADOS / COMBINADORES (49:40)
+   - A B   (espacio) → B descendiente de A, a cualquier profundidad
+   - A > B           → B hijo DIRECTO de A
+   - A + B           → B es el hermano JUSTO después de A
+   - A ~ B           → TODOS los hermanos B que vienen después de A
+   ===================================================================== */
+
+.tarjeta {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Descendiente: afecta a LOS DOS <p> de la tarjeta (hijo y nieto). */
+.tarjeta p {
+  background-color: #f7f7f7;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Hijo directo: solo el primer <p>; el nieto queda fuera. */
+.tarjeta > p {
+  color: #cc0000;
+}
+
+/* Hermano adyacente: solo el <p> inmediatamente después del h3. */
+.titulo-hermanos + p {
+  text-decoration: underline;
+}
+
+/* Hermanos generales: todos los <p> que siguen al h3 (incluido el primero,
+   por eso el primero sale subrayado Y en cursiva). */
+.titulo-hermanos ~ p {
+  font-style: italic;
+}
+
+
+/* =====================================================================
+   6. CASCADA, FALLBACKS Y ESPECIFICIDAD (1:02:52)
+   ¿Qué regla gana cuando dos apuntan al mismo elemento? En orden:
+   1. !important (evítalo)
+   2. Estilo en línea  style=""
+   3. ESPECIFICIDAD del selector  →  (ids, clases, etiquetas)
+        #id            = (1,0,0)
+        .clase, :hover, [attr] = (0,1,0)
+        etiqueta, ::before     = (0,0,1)
+      Se compara columna por columna de izquierda a derecha.
+   4. Si empatan → CASCADA: gana la que aparece ÚLTIMA en el código.
+   Tip: en DevTools, pasa el mouse sobre un selector y te dice su
+   especificidad. Las reglas tachadas son las que perdieron.
+   ===================================================================== */
+
+/* --- CASCADA: misma especificidad (0,1,0), gana la última --- */
+.cascada {
+  color: crimson;
+}
+.cascada {
+  color: green; /* ← esta gana porque va después */
+}
+
+/* --- FALLBACK: declaras dos veces la misma propiedad.
+   Si el navegador NO entiende la segunda (es nueva), la ignora y se
+   queda con la primera. Así das soporte a navegadores viejos. --- */
+.fallback {
+  background-color: #ffe0b3;                               /* para todos */
+  background-color: color-mix(in srgb, orange 30%, white); /* moderno */
+  padding: 0.5rem;
+}
+
+/* --- ESPECIFICIDAD: tres reglas apuntan a <p id="ganador" class="especifico"> --- */
+.especifico {           /* (0,1,0) */
+  color: crimson;
+  font-weight: bold;
+}
+p.especifico {          /* (0,1,1) le gana a la de arriba: tiene una etiqueta más */
+  color: darkorange;
+}
+#ganador {              /* (1,0,0) un solo id le gana a cualquier cantidad de clases → AZUL */
+  color: blue;
+}
+/* Da igual si #ganador va antes o después: la especificidad
+   se mira antes que el orden. El orden solo decide cuando hay empate.
+   El párrafo naranja de abajo gana a todo esto porque usa style="" en línea.
+   Moraleja: con ids la especificidad se vuelve una guerra. Usa clases. */
+
+/* --- !important: se salta la especificidad. Úsalo solo para
+   utilidades (como las de Tailwind) o para pisar CSS de terceros. --- */
+.seccion p.importante {  /* (0,2,1), más fuerte... */
+  color: gray;
+}
+.importante {            /* (0,1,0) ...pero con !important gana igual */
+  color: darkviolet !important;
+}
+
+
+/* =====================================================================
+   7. UNIDADES (1:18:37)
+   ABSOLUTAS: px (no cambia nunca).
+   RELATIVAS:
+   - %   → porcentaje del PADRE (en width, del ancho del padre)
+   - vw / vh → % del ancho / alto de la VENTANA (viewport)
+   - rem → relativo al font-size del <html> (16px por defecto) ← la más usada
+   - em  → relativo al font-size del PROPIO elemento (o del padre si es font-size)
+   - ch  → ancho del carácter "0" de la fuente (ideal para limitar líneas de texto)
+   Regla práctica: rem para tamaños de letra y espaciados, % / fr / vw
+   para anchos, px para bordes finos.
+   ===================================================================== */
+
+.barra {
+  background-color: #0055cc;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  margin-bottom: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;      /* si no cabe, recorta en vez de desbordar */
+  text-overflow: ellipsis;
+}
+
+.barra.px {
+  width: 400px;   /* fijo: en un móvil chico puede desbordar */
+  max-width: 100%;/* ...por eso casi siempre lo acompañas de max-width */
+}
+
+.barra.porcentaje {
+  width: 50%;     /* mitad del ancho de la sección */
+}
+
+.barra.vw {
+  width: 40vw;    /* 40% del ancho de la ventana, no del padre */
+}
+
+.texto-rem {
+  font-size: 1.25rem; /* 1.25 × 16px = 20px. Respeta si el usuario agranda la letra */
+}
+
+.em-padre {
+  font-size: 20px;
+  background-color: #f0f4ff;
+  padding: 0.5rem;
+}
+
+.texto-em {
+  font-size: 1rem;     /* el hijo vuelve a 16px de texto... */
+  padding: 1em;        /* ...así que 1em de padding = 16px (su PROPIO font-size).
+                          Si quitas la línea de font-size, el padding sería 20px. */
+  background-color: #dde6ff;
+}
+/* Cuidado con em en font-size anidado: se multiplica en cada nivel
+   (1.2em dentro de 1.2em = 1.44). Por eso rem es más predecible. */
+
+.texto-ch {
+  max-width: 45ch;
+  border-left: 4px solid #0055cc;
+  padding-left: 0.75rem;
+}
+
+
+/* =====================================================================
+   8. MODELO DE CAJA (1:27:00)
+   Toda etiqueta es una caja con 4 capas, de dentro hacia fuera:
+       content → padding → border → margin
+   box-sizing decide qué mide "width":
+   - content-box (por defecto del navegador): width = solo el contenido.
+       Ancho real = 200 + 20*2 (padding) + 5*2 (borde) = 250px
+   - border-box: width = contenido + padding + borde.
+       Ancho real = 200px exactos. Mucho más fácil de calcular.
+   Mira las cajas en DevTools → pestaña "Computed": verás el diagrama.
+   ===================================================================== */
+
+.caja {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid #333;
+  margin-bottom: 1rem;
+  background-color: #e8eefc;
+  font-size: 0.85rem;
+}
+
+.caja.content-box {
+  box-sizing: content-box; /* pisamos el reset solo aquí, para comparar */
+}
+
+.caja.border-box {
+  box-sizing: border-box;
+}
+
+/* COLAPSO DE MÁRGENES: los márgenes VERTICALES entre dos bloques
+   hermanos no se suman: se queda el mayor. 30 + 20 → 30px de separación.
+   No pasa con márgenes horizontales ni dentro de flex/grid. */
+.colapso-a,
+.colapso-b {
+  background-color: #ffe9e9;
+  padding: 0.5rem;
+}
+
+.colapso-a {
+  margin-bottom: 30px;
+}
+
+.colapso-b {
+  margin-top: 20px;
+  margin-bottom: 1rem;
+}
+
+/* Centrar un bloque horizontalmente: necesita un width (o max-width)
+   y margin auto a los lados. "0 auto" = 0 arriba/abajo, auto izq/der. */
+.centrado {
+  width: 260px;
+  margin: 0 auto;
+  padding: 0.5rem;
+  text-align: center;
+  background-color: #e3f7e3;
+}
+/* Recuerda el atajo de margin/padding:
+   1 valor: todos · 2 valores: vertical horizontal
+   3 valores: arriba horizontal abajo · 4 valores: arriba derecha abajo izquierda (reloj) */
+
+
+/* =====================================================================
+   EXTRA · LO QUE EL VIDEO NO CUBRE (y te van a pedir sí o sí)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   A) VARIABLES CSS (custom properties)
+   Se declaran con -- y se usan con var(). En :root son globales.
+   Cambias un valor aquí y se actualiza en todo el sitio.
+   --------------------------------------------------------------------- */
+:root {
+  --color-primario: hsl(260 80% 55%);
+  --color-primario-hover: hsl(260 80% 45%);
+  --radio: 10px;
+  --espacio: 1rem;
+  --transicion: 200ms ease;
+}
+
+.extra h3 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* ---------------------------------------------------------------------
+   B) FLEXBOX: para alinear en UNA dimensión (fila O columna).
+   El padre es "display: flex"; los hijos se acomodan solos.
+   - justify-content → eje principal (horizontal en fila)
+   - align-items     → eje cruzado (vertical en fila)
+   - gap             → espacio entre hijos (mejor que margin)
+   --------------------------------------------------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* logo a la izquierda, links a la derecha */
+  align-items: center;            /* centrados verticalmente */
+  padding: var(--espacio);
+  background-color: #1e1e2e;
+  border-radius: var(--radio);
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;      /* un elemento flex puede contener otro flex */
+  gap: var(--espacio);
+  list-style: none;   /* quita los puntos de la lista */
+  padding: 0;
+}
+
+.nav-links a {
+  color: #cdd6f4;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* ---------------------------------------------------------------------
+   C) GRID + RESPONSIVE: para layouts en DOS dimensiones (filas Y columnas).
+   MOBILE FIRST: escribes primero el estilo para móvil (sin media query)
+   y luego AGREGAS cambios para pantallas más grandes con min-width.
+   --------------------------------------------------------------------- */
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr; /* móvil: 1 columna. fr = fracción del espacio libre */
+  gap: var(--espacio);
+}
+
+/* Tablet en adelante: 2 columnas */
+@media (min-width: 600px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Escritorio: 4 columnas */
+@media (min-width: 900px) {
+  .galeria {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Alternativa SIN media queries (muy usada):
+   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+   → "mete tantas columnas de mínimo 180px como quepan". */
+
+.card {
+  /* clamp(mín, ideal, máx): tamaño fluido sin media queries.
+     El padding crece con la ventana pero nunca baja de 1rem ni pasa de 2rem. */
+  padding: clamp(1rem, 3vw, 2rem);
+  background-color: hsl(260 80% 95%);
+  border-radius: var(--radio);
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------------------
+   D) PSEUDO-ELEMENTOS (::before / ::after, con DOS ":")
+   Crean un "elemento falso" dentro del elemento, sin tocar el HTML.
+   Necesitan la propiedad content (aunque sea vacía) para existir.
+   + TRANSICIONES: animan el cambio entre dos estados (ej: normal → hover).
+   --------------------------------------------------------------------- */
+.boton-pro {
+  position: relative;      /* el ::after se posiciona respecto a este botón */
+  overflow: hidden;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--color-primario);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  /* Qué propiedad animar, cuánto dura y con qué curva.
+     Anima transform y opacity: son las más baratas para el navegador. */
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+/* ::before → agrega una flecha ANTES del texto */
+.boton-pro::before {
+  content: "→ ";
+}
+
+/* ::after → una franja de brillo que cruza el botón al hacer hover */
+.boton-pro::after {
+  content: "";
+  position: absolute;
+  inset: 0;                 /* = top/right/bottom/left: 0 */
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 35%), transparent);
+  transform: translateX(-100%);
+  transition: transform 500ms ease;
+}
+
+.boton-pro:hover {
+  background-color: var(--color-primario-hover);
+  transform: translateY(-2px);
+}
+
+.boton-pro:hover::after {
+  transform: translateX(100%);
+}
+
+.boton-pro:focus-visible {
+  outline: 3px solid orange;
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   E) ACCESIBILIDAD: respeta a quien pidió menos movimiento en su sistema.
+   Esto es lo que diferencia a un junior cuidadoso en una entrevista.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
